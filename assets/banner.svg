@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" role="img" aria-label="test-audit — AI writes the code, /test-audit checks it">
+  <defs>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .bg { fill: #0f172a; }
+        .title { fill: #f1f5f9; }
+        .sub { fill: #94a3b8; }
+        .pill { fill: #1e293b; }
+      }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="200" rx="16" fill="#f8fafc"/>
+  <text x="400" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="42" font-weight="700" class="title" fill="#0f172a">test-audit</text>
+  <text x="400" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" class="sub" fill="#64748b">AI writes the code. /test-audit checks it.</text>
+  <rect class="pill" x="250" y="142" width="130" height="28" rx="14" fill="#0f172a"/>
+  <text x="315" y="161" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#10b981">/test-audit</text>
+  <rect class="pill" x="400" y="142" width="170" height="28" rx="14" fill="#0f172a"/>
+  <text x="485" y="161" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#60a5fa">Claude Code · Codex</text>
+</svg>

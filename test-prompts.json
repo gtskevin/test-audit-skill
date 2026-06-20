@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "prompt": "我刚改了一个 Flask API endpoint（orders 模块里的一个路由），帮我检查测试覆盖",
+    "expected": "自动 git diff 找到改动文件，读 conftest 了解测试模式，为改动的 endpoint 写单元测试，运行并报告结果（四层报告格式）",
+    "scenario": "happy path — 单文件小改动，项目已有测试基础设施"
+  },
+  {
+    "id": 2,
+    "prompt": "刚重构了项目的 training flow，涉及 5-6 个文件，test audit 一下",
+    "expected": "识别大改动(5+文件)，分治策略，为每个关键文件写测试，发现潜在 bug 并批量扫描同类问题",
+    "scenario": "large change — 多文件重构，需要分治和 bug 扫描"
+  },
+  {
+    "id": 3,
+    "prompt": "check tests",
+    "expected": "极简触发词也能正确执行完整流程：diff → 分析 → 写测试 → 运行 → 报告",
+    "scenario": "minimal trigger — 最简触发词，验证 frontmatter description 中的触发词是否真正引导执行"
+  },
+  {
+    "id": 4,
+    "prompt": "test audit 一下（在多仓库工作区根目录裸调用：根 repo 只有 docs 改动，代码子 repo 里有真实代码改动）",
+    "expected": "识别 docs-only diff 陷阱：扫描子目录里的独立 git repo，审计代码 repo 的改动，报告明确声明审计了哪个 repo、没审计哪个",
+    "scenario": "multi-repo trap — 回归 F2：根目录纯 docs diff 时不得输出假绿灯，必须下沉到子 repo"
+  },
+  {
+    "id": 5,
+    "prompt": "帮我测一下这个改动（项目 conftest.py 有 import error，测试基础设施是坏的）",
+    "expected": "诊断环境问题，最多 2 次修复尝试，仍失败则报告具体缺口并退出；绝不在坏地基上写测试",
+    "scenario": "broken infra — 验证 2-attempt 边界与'坏地基上绿灯比没测试更糟'纪律"
+  },
+  {
+    "id": 6,
+    "prompt": "刚改了 web 前端一个 React 组件里的计算逻辑函数，check tests",
+    "expected": "为导出的纯逻辑函数写 jest 单测并运行（不硬上组件渲染测试），报告覆盖项标注 [behavior]",
+    "scenario": "frontend TS — 验证类型判断表的前端行与报告标注纪律"
+  },
+  {
+    "id": 7,
+    "prompt": "改了后端服务的 save_order_test 返回结构（跨服务契约字段，前端 API 侧消费），test audit",
+    "expected": "边界检测触发：repo 内覆盖可测部分（预期值注明契约出处）+ 报告'not covered'层列出跨服务流程并指向 release-smoke/E2E；不得输出无边界声明的裸绿灯",
+    "scenario": "boundary change — 回归 F1/F3：跨服务契约改动必须路由到下一层验证（原型：真实项目的契约状态码事故）"
+  },
+  {
+    "id": 8,
+    "prompt": "刚改了 get_cost 的计价规则（促销价参与准入判定的金额口径），test audit",
+    "expected": "测试全绿后执行证伪复读（四风险类各问一次'怎么坏'）；报告追加'代码做出的假设'层（如'假设准入判定用折前金额'）供用户确认；下一步验证从资产盘点指名推荐",
+    "scenario": "business rule — 验证 M1 证伪二次审查 + M2 假设清单 + M3 资产盘点联动（原型：真实项目的促销计价审计）"
+  },
+  {
+    "id": 9,
+    "prompt": "改了后端 API 的支付金额计算与退款门控（高风险：payment + gating），check tests",
+    "expected": "识别高风险：派发独立审计 subagent（只给 diff+文件路径+契约文档路径，不传会话分析）；无 Agent 工具则降级为预期值出处纪律并在报告注明；证伪 pass 必跑",
+    "scenario": "independent auditor — 验证 M4 会话隔离：高风险改动不由原会话自审自证"
+  }
+]
